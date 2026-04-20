@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bio-Rhythm Analytics Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Bio-Rhythm Analytics Dashboard</h1>
+      <p>Manager heatmap and cognitive window insights.</p>
+    </header>
+
+    <section class="controls">
+      <label>
+        Branch
+        <input id="branchId" value="BR-TPE" />
+      </label>
+      <label>
+        Agent
+        <select id="agentId">
+          <option value="">All agents</option>
+        </select>
+      </label>
+      <button id="reloadBtn">Reload</button>
+      <button id="recomputeBtn">Recompute</button>
+    </section>
+
+    <section class="layout">
+      <div>
+        <h2>Weekly Heatmap</h2>
+        <div class="legend">
+          <span id="legendLow" class="legend-label">Low</span>
+          <span class="legend-bar" aria-hidden="true"></span>
+          <span id="legendHigh" class="legend-label">High</span>
+        </div>
+        <p id="legendNote" class="legend-note"></p>
+        <div id="heatmap" class="heatmap"></div>
+      </div>
+      <aside>
+        <h2>Actionable Insight</h2>
+        <p id="insightText">Please choose an agent.</p>
+      </aside>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
+

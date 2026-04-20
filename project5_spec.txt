@@ -1,0 +1,33 @@
+Project 5: The "Bio-Rhythm" Analytics Engine & Cognitive Profiling
+The Business Context (The "Why")
+In a traditional corporate training setup, HR blasts out an email at 9:00 AM on Monday saying, "Complete your compliance training by Friday." This ignores human biology and the realities of a life insurance agent's schedule. Some agents are sharpest at 7:30 AM while riding the MRT into Taipei; others hit their cognitive peak at 4:00 PM after their afternoon client meetings.
+By analyzing the telemetry data (completion times, tab-switches, and quiz accuracy), we can build a "Cognitive Bio-Rhythm" profile for every single employee. This allows the system (in Project 8) to push micro-learning modules at the exact moment the user is statistically most likely to absorb and retain the information. This is where we move from a "push" system to an "optimized pull" system, drastically increasing the ROI of our training content.
+User Interface (UI)
+	•	The Manager's Heatmap Dashboard: A clean data visualization screen. The main component is a grid (X-axis: Hours of the Day, Y-axis: Days of the Week).
+	•	Color-Coded Intensity: Dark green cells indicate high accuracy and fast completion; red cells indicate high failure rates or excessive time spent.
+	•	Granular Filtering: A dropdown allowing the Branch Manager to view the heatmap for the entire branch, a specific team, or an individual agent.
+	•	Actionable Insights Panel: A sidebar that translates the data into plain text (e.g., "Agent Lin's peak cognitive window is Tuesdays and Thursdays between 8:00 AM and 9:00 AM. Suggest scheduling complex ULIP training during these slots.").
+User Requirement (Spec)
+	•	Data Ingestion & Aggregation: The backend must regularly process raw logs from QuizAttempts and SprintSessions. It cannot query millions of raw rows every time the dashboard loads; it must run a batch job (e.g., via cron) to update an aggregated table.
+	•	The "Bio-Score" Algorithm: The candidate must design a weighted formula. A 100% quiz score achieved in 3 minutes is worth more than a 100% score achieved in 6 minutes with 4 tab-switches.
+	•	The Cold Start Protocol: If a new agent joins and has zero data, the system must apply a default "Branch Average" Bio-Rhythm until the agent completes at least 10 micro-modules to establish their own baseline.
+Database Design
+The database needs to support fast, heavy read operations for the UI while safely ingesting aggregated data from the background worker.
+	•	AgentProfiles (The Static Baseline)
+	•	agent_id (Primary Key)
+	•	branch_id
+	•	calculated_peak_hour (Updated nightly by the batch job)
+	•	calculated_peak_day
+	•	total_modules_completed (Used to check if they are past the "Cold Start" phase)
+	•	ModuleDifficultyBaseline (Crucial for Normalization)
+	•	module_id (Primary Key)
+	•	average_completion_time (Across the whole company)
+	•	average_pass_rate (Across the whole company)
+	•	HourlyBioAggregates (The Heatmap Data Source)
+	•	aggregate_id (Primary Key)
+	•	agent_id (Foreign Key)
+	•	day_of_week (0-6)
+	•	hour_of_day (0-23)
+	•	composite_bio_score (The calculated metric combining speed and accuracy)
+	•	data_points_count (How many sessions make up this average? Ensures statistical significance)
+
